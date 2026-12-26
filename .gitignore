@@ -1,0 +1,16 @@
+# Claves, conversaciones y datos
+.env
+/data/
+
+# Versión portable, motor y modelos
+/portable/
+/motor/
+/build/
+/dist/
+*.gguf
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/

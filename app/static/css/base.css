@@ -1,0 +1,108 @@
+/* Colores, tipografía y elementos comunes */
+@font-face {
+  font-family: "Hanken Grotesk";
+  src: url("../fonts/hanken-grotesk-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --paper: #f7f8fb;
+  --panel: #e8edf3;
+  --field: #eef2f6;
+  --line: #d3dce6;
+  --ink: #141c27;
+  --muted: #556372;
+  --danger: #b3261e;
+  --accent: #2f5bea;
+  --model: #2f5bea; /* cada elemento lo redefine con el color de su modelo */
+  --hover: rgb(20 28 39 / 6%);
+  --grid: rgb(20 28 39 / 4.5%);
+  --glow: color-mix(in srgb, var(--model) 38%, transparent);
+  --shadow: 0 1px 2px rgb(20 28 39 / 5%), 0 10px 28px rgb(20 28 39 / 6%);
+  --shadow-lg: 0 12px 40px rgb(20 28 39 / 16%);
+  --radius-sm: 5px;
+  --radius: 8px;
+  --radius-lg: 12px;
+  --mono: "Cascadia Code", "Segoe UI Mono", ui-monospace, Consolas, monospace;
+  --ease: 140ms ease;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #121922;
+    --panel: #0c1218;
+    --field: #1b2530;
+    --line: #2d3b4a;
+    --ink: #e7eef4;
+    --muted: #9aa8b6;
+    --danger: #ff9d94;
+    --hover: rgb(231 238 244 / 8%);
+    --grid: rgb(231 238 244 / 4.5%);
+    --shadow: 0 1px 0 rgb(255 255 255 / 4%), 0 12px 32px rgb(0 0 0 / 28%);
+    --shadow-lg: 0 18px 48px rgb(0 0 0 / 45%);
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html { background: var(--panel); }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1rem/1.55 "Hanken Grotesk", system-ui, sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+::selection { background: color-mix(in srgb, var(--accent) 22%, transparent); }
+
+h1, h2, p, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+
+button, textarea, input, select { font: inherit; color: inherit; }
+button { border: 0; background: none; cursor: pointer; }
+button:disabled { cursor: default; opacity: .45; }
+
+:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--accent) 78%, var(--ink));
+  outline-offset: 2px;
+}
+
+svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 1.5; }
+
+.swatch {
+  flex: none;
+  width: .42rem;
+  height: 1.05rem;
+  border-radius: 1px;
+  background: var(--model);
+  box-shadow: 0 0 10px var(--glow);
+}
+
+.primary, .secondary {
+  padding: .4rem 1rem;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  transition: background var(--ease), border-color var(--ease), color var(--ease);
+}
+.primary { background: var(--ink); color: var(--paper); }
+.primary:hover:enabled { background: color-mix(in srgb, var(--ink) 86%, var(--accent)); }
+.secondary { border-color: var(--line); background: var(--paper); }
+.secondary:hover:enabled { background: var(--hover); border-color: var(--muted); }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .primary, .secondary { transition: none; }
+}

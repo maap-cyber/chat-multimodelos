@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Chat multimodelo</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M5 0h6v5H5z' fill='%232f5bea'/><path d='M5 5h6v6H5z' fill='%230b7f62'/><path d='M5 11h6v5H5z' fill='%23b0357f'/></svg>">
+  <link rel="stylesheet" href="/static/css/base.css">
+  <link rel="stylesheet" href="/static/css/layout.css">
+  <link rel="stylesheet" href="/static/css/chat.css">
+  <link rel="stylesheet" href="/static/css/models.css">
+  <script type="module" src="/static/js/main.js"></script>
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <p class="brand">Chat multimodelo</p>
+    <button class="new-chat" id="new-chat" type="button">Nueva conversación</button>
+    <nav aria-label="Proyectos y conversaciones">
+      <div class="side-title">
+        <h2>Proyectos</h2>
+        <button id="new-project" type="button" aria-label="Nuevo proyecto">Nuevo</button>
+      </div>
+      <ul class="projects" id="projects"></ul>
+      <div class="side-title"><h2>Conversaciones</h2></div>
+      <ul class="history" id="history"></ul>
+    </nav>
+    <button class="open-models" type="button" data-open-models>Modelos</button>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <main class="chat">
+    <header class="topbar">
+      <button class="menu-button" id="menu-button" type="button"
+              aria-label="Ver conversaciones" aria-controls="sidebar" aria-expanded="false">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg>
+      </button>
+      <h1 id="chat-title">Nueva conversación</h1>
+      <select class="project-select" id="project-select" aria-label="Proyecto de esta conversación" hidden></select>
+    </header>
+
+    <div class="scroll" id="scroll">
+      <div class="project-bar" id="project-bar" hidden>
+        <p>Proyecto <strong id="project-title"></strong></p>
+        <button class="secondary" id="project-rename" type="button">Renombrar</button>
+        <button class="secondary" id="project-delete" type="button">Borrar proyecto</button>
+        <div class="project-settings">
+          <label for="project-instructions">Instrucciones para los modelos</label>
+          <textarea id="project-instructions" rows="4" maxlength="8000"
+                    placeholder="Por ejemplo: responde en español formal y cita siempre la página"></textarea>
+          <label class="project-check">
+            <input id="project-local" type="checkbox">
+            Usar solo modelos locales, para que nada salga de este equipo
+          </label>
+          <p class="note" id="project-saved" role="status"></p>
+          <h3>Archivos del proyecto</h3>
+          <div class="attachments" id="project-files"></div>
+          <p class="note" id="project-size" role="status"></p>
+          <p class="note error" id="project-error" role="alert"></p>
+          <button class="secondary" id="project-add" type="button">Añadir archivos</button>
+          <input id="project-input" type="file" multiple hidden
+                 accept="image/*,.pdf,.txt,.md,.csv,.tsv,.json,.xml,.html,.log,.yaml,.yml,.py,.js,.ts,.css,.sql,.java,.c,.cpp,.sh">
+        </div>
+      </div>
+      <div class="thread" id="thread"></div>
+      <div class="empty" id="empty">
+        <h2>¿Con quién quieres hablar?</h2>
+        <p id="empty-text"></p>
+        <ul class="model-cards" id="model-cards"></ul>
+        <button class="primary" id="empty-action" type="button" data-open-models hidden>Añadir modelos</button>
+      </div>
+    </div>
+
+    <form class="composer" id="composer">
+      <label class="visually-hidden" for="input">Mensaje</label>
+      <textarea id="input" rows="1" maxlength="100000" placeholder="Escribe un mensaje"></textarea>
+      <div class="attachments" id="attachments"></div>
+      <p class="note" id="attachments-note" role="status"></p>
+      <p class="note error" id="attachments-error" role="alert"></p>
+      <p class="note error" id="vision-note" role="status"></p>
+      <p class="note" id="project-note" role="status"></p>
+      <input id="file-input" type="file" multiple hidden
+             accept="image/*,.pdf,.txt,.md,.csv,.tsv,.json,.xml,.html,.log,.yaml,.yml,.py,.js,.ts,.css,.sql,.java,.c,.cpp,.sh">
+      <div class="composer-bar">
+        <div class="picker" id="picker">
+          <button class="picker-button" id="picker-button" type="button"
+                  aria-haspopup="listbox" aria-expanded="false" aria-controls="picker-list">
+            <span class="swatch"></span>
+            <span id="picker-name">Cargando modelos</span>
+            <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 7.5 6 4.5l3 3"/></svg>
+          </button>
+          <div class="picker-menu" id="picker-menu" hidden>
+            <ul class="picker-list" id="picker-list" role="listbox" aria-label="Modelo" tabindex="-1"></ul>
+            <button class="picker-more" type="button" data-open-models>Añadir o quitar modelos</button>
+          </div>
+        </div>
+        <button class="attach" id="attach" type="button">Adjuntar</button>
+        <button class="send" id="send" type="submit">Enviar</button>
+      </div>
+    </form>
+    <p class="visually-hidden" id="status" role="status"></p>
+  </main>
+
+  <dialog class="models" id="models" aria-labelledby="models-title">
+    <header>
+      <h2 id="models-title">Modelos</h2>
+      <button class="secondary" id="models-close" type="button">Cerrar</button>
+    </header>
+    <div class="models-body">
+      <section aria-labelledby="cloud-title">
+        <h3 id="cloud-title">En la nube</h3>
+        <p class="lead">Los modelos más potentes. Cada empresa te cobra por uso; las suscripciones a sus apps suelen ir aparte.</p>
+        <div id="cloud"></div>
+      </section>
+      <section aria-labelledby="local-title">
+        <h3 id="local-title">En tu equipo</h3>
+        <p class="lead" id="local-lead"></p>
+        <div id="engine"></div>
+        <ul class="rows" id="local"></ul>
+        <form class="search" id="search">
+          <label for="search-input">Buscar otro modelo en Hugging Face</label>
+          <div>
+            <select id="search-category" aria-label="Categoría"></select>
+            <input id="search-input" type="search" placeholder="Nombre (opcional)" autocomplete="off">
+            <button class="secondary" type="submit">Buscar</button>
+          </div>
+        </form>
+        <p class="note" id="search-note" role="status"></p>
+        <ul class="rows" id="results"></ul>
+      </section>
+    </div>
+  </dialog>
+</body>
+</html>
