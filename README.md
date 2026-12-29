@@ -24,7 +24,7 @@ El historial es común: al cambiar de modelo, el siguiente recibe toda la conver
 ### Arranque rápido
 
 ```bash
-git clone https://github.com/TU_USUARIO/chat-multimodelo.git
+git clone https://github.com/maap-cyber/chat-multimodelo.git
 cd chat-multimodelo
 python iniciar.py
 ```
